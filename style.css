@@ -1,0 +1,86 @@
+:root {
+  --bg: #0F172A;
+  --card: #1E293B;
+  --primary: #3B82F6;
+  --text: #E5E7EB;
+  --muted: #94A3B8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+}
+
+html {
+  font-size: clamp(14px, 1vw, 18px);
+}
+
+main {
+  background-color: var(--bg);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0rem;
+}
+
+.grid {
+  background-color: var(--bg);
+  width: 90%;
+  border-radius: 10px;
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-template-areas: "info" "mode" "dailyplanner" "todo" "weather" "motivation" "pomodoro" "dailygoals";
+}
+.grid .allcards {
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 2rem;
+}
+.grid .allcards:nth-child(1) {
+  grid-area: info;
+}
+.grid .allcards:nth-child(2) {
+  grid-area: mode;
+}
+.grid .allcards:nth-child(3) {
+  grid-area: dailyplanner;
+}
+.grid .allcards:nth-child(4) {
+  grid-area: todo;
+}
+.grid .allcards:nth-child(5) {
+  grid-area: weather;
+}
+.grid .allcards:nth-child(6) {
+  grid-area: motivation;
+}
+.grid .allcards:nth-child(7) {
+  grid-area: pomodoro;
+}
+.grid .allcards:nth-child(8) {
+  grid-area: dailygoals;
+}
+
+@media (min-width: 900px) {
+  main {
+    height: 100%;
+    padding: 0rem;
+  }
+  main .grid {
+    height: 90%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas: "info info mode dailyplanner" "todo weather motivation dailyplanner" "todo pomodoro pomodoro dailygoals";
+  }
+}/*# sourceMappingURL=style.css.map */
