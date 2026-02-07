@@ -27,6 +27,7 @@ main {
   background-color: var(--bg);
   width: 100%;
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 2rem 0rem;
@@ -46,6 +47,8 @@ main {
   background-color: var(--card);
   border-radius: 10px;
   padding: 2rem;
+  cursor: pointer;
+  transition: all ease 0.4s;
 }
 .grid .allcards:nth-child(1) {
   grid-area: info;
@@ -72,6 +75,22 @@ main {
   grid-area: dailygoals;
 }
 
+.renderelems {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 1rem;
+  background-color: var(--bg);
+}
+.renderelems .rendercards {
+  width: 100%;
+  height: 100vh;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: var(--card);
+}
+
 @media (min-width: 900px) {
   main {
     height: 100%;
@@ -83,4 +102,7 @@ main {
     grid-template-rows: repeat(3, 1fr);
     grid-template-areas: "info info mode dailyplanner" "todo weather motivation dailyplanner" "todo pomodoro pomodoro dailygoals";
   }
+}
+.allcards:active {
+  scale: 0.9;
 }/*# sourceMappingURL=style.css.map */
