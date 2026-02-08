@@ -74,7 +74,19 @@ main{
         border-radius: 10px;
         padding: 2rem;
         cursor: pointer;
+        position: relative;
+        overflow: hidden;
         transition: all ease 0.4s;
+
+        .effect{
+            position: absolute;
+            right: -5%;
+            bottom: 0%;
+            width: 5%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, #3b83f695);
+            transition: all ease 0.3s;
+        }
     }
 
     .allcards:nth-child(1){
@@ -218,7 +230,7 @@ main{
             align-items: center;
             pointer-events: none;
 
-            .ri-focus-2-line{
+            .ri-target-fill{
                 font-size: 8rem;
             }
         }
@@ -310,4 +322,8 @@ main{
 
 .allcards:active{
     scale: 0.90;
+}
+
+.allcards:hover .effect{
+    right: 0%;
 }

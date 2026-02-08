@@ -68,7 +68,18 @@ main {
   border-radius: 10px;
   padding: 2rem;
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
   transition: all ease 0.4s;
+}
+.grid .allcards .effect {
+  position: absolute;
+  right: -5%;
+  bottom: 0%;
+  width: 5%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(59, 131, 246, 0.5843137255));
+  transition: all ease 0.3s;
 }
 .grid .allcards:nth-child(1) {
   grid-area: info;
@@ -199,7 +210,7 @@ main {
   align-items: center;
   pointer-events: none;
 }
-.grid .allcards:nth-child(8) .bottom .ri-focus-2-line {
+.grid .allcards:nth-child(8) .bottom .ri-target-fill {
   font-size: 8rem;
 }
 
@@ -269,4 +280,8 @@ main {
 }
 .allcards:active {
   scale: 0.9;
+}
+
+.allcards:hover .effect {
+  right: 0%;
 }/*# sourceMappingURL=style.css.map */
