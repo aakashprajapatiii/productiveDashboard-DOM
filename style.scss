@@ -245,15 +245,127 @@ main{
     position: absolute;
     top: 0%;
     left: 0%;
-    display: none;
+    // display: none;
 
     .rendercards{
         width: 100%;
         height: 100vh;
         padding: 2rem;
         border-radius: 10px;
-        background-color: var(--card);
+        background-color: var(--bg);
         position: absolute;
+        display: none;
+    }
+
+    .rendercards:nth-child(1){
+        display: none;
+    }
+    .rendercards:nth-child(2){
+        display: none;
+    }
+    .rendercards:nth-child(3){
+        display: none;
+    }
+    .rendercards:nth-child(4){
+        display: block;
+
+        main{
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            justify-content: space-between;
+
+            nav{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+
+                button{
+                    font-size: 1.2rem;
+                    background-color: darkred;
+                    border: 1px solid darkred;
+                    padding: 0.7rem 1.5rem;
+                    border-radius: 10px;
+                    cursor: pointer;
+                }
+            }
+
+            .todocontainer{
+                width: 100%;
+                height: 100%;
+                display: flex;
+                gap: 10px;
+                justify-content: center;
+                align-items: center;
+
+                .addtodo{
+                    width: 30%;
+                    height: 100%;
+                    border-radius: 10px;
+                    padding: 1rem;
+                    background-color: var(--card);
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+
+                    form{
+                        width: 100%;
+                        display: flex;
+                        flex-direction: column;
+                        gap: 1rem;
+
+                        input{
+                            background-color: var(--bg);
+                            color: var(--text);
+                            border: 1px solid var(--primary);
+                            font-size: 1.5rem;
+                            padding: 0.7rem 1.5rem;
+                            border: none;
+                            border-radius: 5px;
+                        }
+
+                        textarea{
+                            background-color: var(--bg);
+                            color: var(--text);
+                            border: 1px solid var(--primary);
+                            font-size: 1.5rem;
+                            padding: 0.7rem 1.5rem;
+                            border: none;
+                            border-radius: 5px;
+                        }
+
+                        button{
+                            color: var(--text);
+                            background-color: var(--primary);
+                            border: 1px solid var(--primary);
+                            font-size: 1.5rem;
+                            padding: 0.7rem 1.5rem;
+                            border-radius: 5px;
+                            cursor: pointer;
+                            transition: all ease 0.3s;
+                        }
+                    }
+                }
+                
+                .alltodo{
+                    width: 70%;
+                    height: 100%;
+                    border-radius: 10px;
+                    background-color: var(--card);
+                }
+            }
+        }
+    }
+    .rendercards:nth-child(5){
+        display: none;
+    }
+    .rendercards:nth-child(6){
+        display: none;
+    }
+    .rendercards:nth-child(7){
         display: none;
     }
 }
@@ -326,4 +438,27 @@ main{
 
 .allcards:hover .effect{
     right: 0%;
+}
+
+.addtodobtn:active{
+    scale: 0.95;
+}
+
+.rendercards:nth-child(4) .todocontainer .addtodo .addtodobtn:hover{
+    background-color: transparent;
+    color: var(--primary);
+}
+
+.rendercards:nth-child(4) nav .close:active{
+    scale: 0.95;
+}
+
+.rendercards:nth-child(4) nav .close:hover{
+    background-color: transparent;
+    color: darkred;
+}
+
+.rendercards:nth-child(4) nav .close:hover i{
+    background-color: transparent;
+    color: darkred;
 }

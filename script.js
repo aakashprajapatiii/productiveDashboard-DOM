@@ -5,17 +5,22 @@ let rendercards = document.querySelectorAll(".rendercards");
 let renderelems = document.querySelector(".renderelems");
 
 
-allcards.forEach(function(cards){
+function openfeature(){
 
-    cards.addEventListener("click", function(dets){
+        allcards.forEach(function(cards){
 
-        setTimeout(() => {
-            renderelems.style.display = "block";
-            rendercards[dets.target.id].style.display = "block";
-            main.style.display = "none";
-        }, 500);
+        cards.addEventListener("click", function(dets){
+
+            setTimeout(() => {
+                renderelems.style.display = "block";
+                rendercards[dets.target.id].style.display = "block";
+                main.style.display = "none";
+            }, 500);
+
+        })
 
     })
 
-})
+}
 
+openfeature();
