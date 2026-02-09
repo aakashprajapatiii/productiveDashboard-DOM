@@ -29,6 +29,11 @@ h2 {
   font-size: 2rem;
 }
 
+h3 {
+  color: var(--muted);
+  font-size: 1.8rem;
+}
+
 .p1 {
   font-size: 1rem;
   color: var(--muted);
@@ -222,6 +227,7 @@ main {
   position: absolute;
   top: 0%;
   left: 0%;
+  display: none;
 }
 .renderelems .rendercards {
   width: 100%;
@@ -322,7 +328,45 @@ main {
   width: 70%;
   height: 100%;
   border-radius: 10px;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  gap: 2.5rem;
   background-color: var(--card);
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top {
+  display: flex;
+  justify-content: space-between;
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top .allbtn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top .allbtn button {
+  font-size: 1rem;
+  color: var(--text);
+  background-color: transparent;
+  border: 0.5px solid var(--primary);
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .bottom {
+  text-align: start;
+}
+.renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .effect {
+  width: 100%;
+  height: 1px;
+  background-color: var(--primary);
+  opacity: 0.6;
 }
 .renderelems .rendercards:nth-child(5) {
   display: none;
@@ -399,12 +443,6 @@ main {
   scale: 0.95;
 }
 
-.rendercards:nth-child(4) nav .close:hover {
-  background-color: transparent;
-  color: darkred;
-}
-
-.rendercards:nth-child(4) nav .close:hover i {
-  background-color: transparent;
-  color: darkred;
+.rendercards:nth-child(4) .alltodo button:active {
+  scale: 0.95;
 }/*# sourceMappingURL=style.css.map */
