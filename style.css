@@ -31,7 +31,7 @@ h2 {
 
 h3 {
   color: var(--muted);
-  font-size: 1.8rem;
+  font-size: 1.6rem;
 }
 
 .p1 {
@@ -238,22 +238,8 @@ main {
   position: absolute;
   display: none;
 }
-.renderelems .rendercards:nth-child(1) {
-  display: none;
-}
-.renderelems .rendercards:nth-child(2) {
-  display: none;
-}
-.renderelems .rendercards:nth-child(3) {
-  display: none;
-}
-.renderelems .rendercards:nth-child(4) {
-  display: block;
-}
 .renderelems .rendercards:nth-child(4) main {
   width: 100%;
-  height: 100%;
-  padding: 2rem;
   display: flex;
   gap: 10px;
   flex-direction: column;
@@ -262,9 +248,14 @@ main {
 .renderelems .rendercards:nth-child(4) main nav {
   width: 100%;
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
 }
 .renderelems .rendercards:nth-child(4) main nav button {
+  width: 100%;
   font-size: 1.2rem;
   background-color: darkred;
   border: 1px solid darkred;
@@ -274,15 +265,14 @@ main {
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer {
   width: 100%;
-  height: 100%;
   display: flex;
-  gap: 10px;
+  gap: 1rem;
   justify-content: center;
   align-items: center;
+  flex-direction: column;
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer .addtodo {
-  width: 30%;
-  height: 100%;
+  width: 100%;
   border-radius: 10px;
   padding: 1rem;
   background-color: var(--card);
@@ -325,8 +315,7 @@ main {
   transition: all ease 0.3s;
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo {
-  width: 70%;
-  height: 100%;
+  width: 100%;
   border-radius: 10px;
   padding: 2rem 1rem;
   display: flex;
@@ -338,14 +327,17 @@ main {
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top {
   display: flex;
+  gap: 1rem;
   justify-content: space-between;
+  align-items: center;
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top .allbtn {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 1rem;
@@ -367,15 +359,6 @@ main {
   height: 1px;
   background-color: var(--primary);
   opacity: 0.6;
-}
-.renderelems .rendercards:nth-child(5) {
-  display: none;
-}
-.renderelems .rendercards:nth-child(6) {
-  display: none;
-}
-.renderelems .rendercards:nth-child(7) {
-  display: none;
 }
 
 @media (min-width: 900px) {
@@ -420,6 +403,32 @@ main {
   main .grid .allcards:nth-child(8) {
     gap: 0;
     justify-content: space-between;
+  }
+  .renderelems .rendercards:nth-child(4) main {
+    padding: 2rem;
+  }
+  .renderelems .rendercards:nth-child(4) main nav {
+    flex-direction: row;
+    gap: 0px;
+    justify-content: space-between;
+  }
+  .renderelems .rendercards:nth-child(4) main nav button {
+    width: -moz-fit-content;
+    width: fit-content;
+  }
+  .renderelems .rendercards:nth-child(4) main .todocontainer {
+    flex-direction: row;
+  }
+  .renderelems .rendercards:nth-child(4) main .todocontainer .addtodo {
+    width: 30%;
+    height: 100%;
+  }
+  .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo {
+    width: 70%;
+    height: 100%;
+  }
+  .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo .todo .top .allbtn {
+    flex-direction: row;
   }
 }
 .allcards:active {
