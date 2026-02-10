@@ -3,6 +3,19 @@ let main = document.querySelector("main");
 let allcards = document.querySelectorAll(".allcards");
 let rendercards = document.querySelectorAll(".rendercards");
 let renderelems = document.querySelector(".renderelems");
+let closebtn = document.querySelectorAll(".close");
+
+
+closebtn.forEach(function(btn){
+
+    btn.addEventListener("click", function(dets){
+
+        renderelems.style.display = "none";
+        rendercards[dets.target.id].style.display = "none";
+
+    })
+
+})
 
 
 function openfeature(){
@@ -14,7 +27,6 @@ function openfeature(){
             setTimeout(() => {
                 renderelems.style.display = "block";
                 rendercards[dets.target.id].style.display = "block";
-                main.style.display = "none";
             }, 500);
 
         })
@@ -36,6 +48,22 @@ currentTodo = [
     {
         title: "Study DSA",
         description: "solve atleat 5 question."
+    },
+    {
+        title: "Make project React development",
+        description: "make productive dashboard for tracking all growth"
+    },
+    {
+        title: "Make project React development",
+        description: "make productive dashboard for tracking all growth"
+    },
+    {
+        title: "Make project React development",
+        description: "make productive dashboard for tracking all growth"
+    },
+    {
+        title: "Make project React development",
+        description: "make productive dashboard for tracking all growth"
     },
     {
         title: "Make project React development",

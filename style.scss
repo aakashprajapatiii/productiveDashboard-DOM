@@ -250,7 +250,7 @@ main{
     position: absolute;
     top: 0%;
     left: 0%;
-    display: none;
+    display: block;
 
     .rendercards{
         width: 100%;
@@ -262,19 +262,22 @@ main{
         display: none;
     }
 
-    // .rendercards:nth-child(1){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(2){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(3){
-    //     display: none;
-    // }
+    .rendercards:nth-child(1){
+        display: none;
+    }
+    .rendercards:nth-child(2){
+        display: none;
+    }
+    .rendercards:nth-child(3){
+        display: none;
+    }
     .rendercards:nth-child(4){
+        display: none;
 
         main{
             width: 100%;
+            height: 100%;
+            padding: 2rem;
             display: flex;
             gap: 10px;
             flex-direction: column;
@@ -283,14 +286,9 @@ main{
             nav{
                 width: 100%;
                 display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 10px;
-                text-align: center;
+                justify-content: space-between;
 
                 button{
-                    width: 100%;
                     font-size: 1.2rem;
                     background-color: darkred;
                     border: 1px solid darkred;
@@ -302,14 +300,15 @@ main{
 
             .todocontainer{
                 width: 100%;
+                height: 100%;
                 display: flex;
-                gap: 1rem;
+                gap: 10px;
                 justify-content: center;
                 align-items: center;
-                flex-direction: column;
 
                 .addtodo{
-                    width: 100%;
+                    width: 30%;
+                    height: 100%;
                     border-radius: 10px;
                     padding: 1rem;
                     background-color: var(--card);
@@ -357,7 +356,8 @@ main{
                 }
                 
                 .alltodo{
-                    width: 100%;
+                    width: 70%;
+                    height: 100%;
                     border-radius: 10px;
                     padding: 2rem 1rem;
                     display: flex;
@@ -365,6 +365,7 @@ main{
                     justify-content: start;
                     gap: 2.5rem;
                     background-color: var(--card);
+                    overflow: auto;
 
                     .todo{
                         display: flex;
@@ -373,13 +374,10 @@ main{
 
                         .top{
                             display: flex;
-                            gap: 1rem;
                             justify-content: space-between;
-                            align-items: center;
 
                             .allbtn{
                                 display: flex;
-                                flex-direction: column;
                                 justify-content: center;
                                 align-items: center;
                                 gap: 1rem;
@@ -408,18 +406,88 @@ main{
                         }
                     }
                 }
+
+                .alltodo::-webkit-scrollbar{
+                    background-color: var(--muted);
+                }
+
+                .alltodo::-webkit-scrollbar-thumb{
+                    background-color: var(--primary);
+                }
             }
         }
     }
-    // .rendercards:nth-child(5){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(6){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(7){
-    //     display: none;
-    // }
+    .rendercards:nth-child(5){
+        display: none;
+    }
+    .rendercards:nth-child(6){
+        display: none;
+    }
+    .rendercards:nth-child(7){
+        display: none;
+    }
+    .rendercards:nth-child(8){
+        display: block;
+
+        main{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 2rem;
+            
+            nav{
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+
+                button{
+                    font-size: 1.2rem;
+                    background-color: darkred;
+                    border: 1px solid darkred;
+                    padding: 0.7rem 1.5rem;
+                    border-radius: 10px;
+                    cursor: pointer;
+                }
+            }
+
+            .goalscontainer{
+                width: 100%;
+                height: 100%;
+                background-color: var(--card);
+                border-radius: 10px;
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+                padding: 2rem 1rem;
+
+                .goal{
+                    width: 45%;
+                    height: 15%;
+                    flex-shrink: 0;
+                    display: flex;
+                    justify-content: center;
+                    flex-direction: column;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    gap: 0.5rem;
+                    background-color: var(--bg);
+
+                    input{
+                        background-color: var(--bg);
+                        color: var(--text);
+                        border-radius: 5px;
+                        border: none;
+                        font-size: 1.2rem;
+                        padding: 0.7rem 1.5rem;
+                    }
+                }
+            }
+        }
+    }
 }
 
 
@@ -476,51 +544,6 @@ main{
             .allcards:nth-child(8){
                 gap: 0;
                 justify-content: space-between;
-            }
-        }
-    }
-
-    .renderelems{
-
-        .rendercards:nth-child(4){
-
-            main{
-                padding: 2rem;
-
-                nav{
-                    flex-direction: row;
-                    gap: 0px;
-                    justify-content: space-between;
-
-                    button{
-                        width: fit-content;
-                    }
-                }
-
-                .todocontainer{
-                    flex-direction: row;
-                    height: 100%;
-
-                    .addtodo{
-                        width: 30%;
-                        height: 100%;
-                    }
-
-                    .alltodo{
-                        width: 70%;
-                        height: 100%;
-
-                        .todo{
-
-                            .top{
-
-                                .allbtn{
-                                    flex-direction: row;
-                                }
-                            }
-                        }
-                    }
-                }
             }
         }
     }
