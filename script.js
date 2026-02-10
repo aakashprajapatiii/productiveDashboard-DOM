@@ -5,7 +5,7 @@ let rendercards = document.querySelectorAll(".rendercards");
 let renderelems = document.querySelector(".renderelems");
 let closebtn = document.querySelectorAll(".close");
 
-
+//closebtn
 closebtn.forEach(function(btn){
 
     btn.addEventListener("click", function(dets){
@@ -17,7 +17,7 @@ closebtn.forEach(function(btn){
 
 })
 
-
+//openallfeature
 function openfeature(){
 
         allcards.forEach(function(cards){
@@ -37,7 +37,7 @@ function openfeature(){
 
 openfeature();
 
-
+//todo
 let alltodo = document.querySelector(".alltodo");
 
 currentTodo = [
@@ -107,3 +107,33 @@ alltodo.innerHTML = sumAllTodo;
 }
 
 fetchTodo();
+
+//dailygoals
+let goalscontainer = document.querySelector(".goalscontainer")
+
+let hours = Array.from({length:18},function(elem,idx){
+
+    return `${6+idx}:00 - ${7+idx}:00`;
+
+})
+
+
+function fetchDailyGoals(){
+
+    let sumDailyGoals = "";
+
+    hours.forEach(function(elem){
+
+        sumDailyGoals = sumDailyGoals + `<div class="goal">
+                                <p>${elem}</p>
+                                <input type="text" placeholder="--">
+                            </div>`
+
+    })
+
+    goalscontainer.innerHTML = sumDailyGoals;
+
+}
+
+fetchDailyGoals();
+
