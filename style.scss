@@ -250,7 +250,7 @@ main{
     position: absolute;
     top: 0%;
     left: 0%;
-    display: none;
+    display: block;
 
     .rendercards{
         width: 100%;
@@ -272,7 +272,7 @@ main{
     //     display: none;
     // }
     .rendercards:nth-child(4){
-
+        display: block;
         main{
             width: 100%;
             height: 100%;

@@ -37,39 +37,33 @@ function openfeature(){
 
 openfeature();
 
+
+
+
 //todo
 let alltodo = document.querySelector(".alltodo");
+let form = document.querySelector(".addtodo form");
+let taskinput = document.querySelector(".addtodo form input");
+let descinput = document.querySelector(".addtodo form textarea");
 
-currentTodo = [
-    {
-        title: "Gym jao",
-        description: "cardio or chest workout with target 90kg bench press."
-    },
-    {
-        title: "Study DSA",
-        description: "solve atleat 5 question."
-    },
-    {
-        title: "Make project React development",
-        description: "make productive dashboard for tracking all growth"
-    },
-    {
-        title: "Make project React development",
-        description: "make productive dashboard for tracking all growth"
-    },
-    {
-        title: "Make project React development",
-        description: "make productive dashboard for tracking all growth"
-    },
-    {
-        title: "Make project React development",
-        description: "make productive dashboard for tracking all growth"
-    },
-    {
-        title: "Make project React development",
-        description: "make productive dashboard for tracking all growth"
-    }
-]
+currentTodo = [];
+
+if(localStorage.getItem("currentTodo")){
+    currentTodo = JSON.parse(localStorage.getItem("currentTodo"));
+}
+
+form.addEventListener("submit", function(dets){
+
+    dets.preventDefault()
+    currentTodo.push({title:taskinput.value,description:descinput.value,imp:false});
+    localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+    taskinput.value = "";
+    descinput.value = "";
+    fetchTodo();
+
+})
+
+
 
 function fetchTodo(){
 
@@ -108,6 +102,9 @@ alltodo.innerHTML = sumAllTodo;
 
 fetchTodo();
 
+
+
+
 //dailygoals
 let goalscontainer = document.querySelector(".goalscontainer")
 
@@ -136,4 +133,3 @@ function fetchDailyGoals(){
 }
 
 fetchDailyGoals();
-
