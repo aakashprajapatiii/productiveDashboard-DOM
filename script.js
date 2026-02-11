@@ -41,7 +41,7 @@ openfeature();
 
 
 //todo
-let alltodo = document.querySelector(".alltodo");
+let alltodo;
 let form = document.querySelector(".addtodo form");
 let taskinput = document.querySelector(".addtodo form input");
 let descinput = document.querySelector(".addtodo form textarea");
@@ -53,23 +53,25 @@ if(localStorage.getItem("currentTodo")){
 }
 
 form.addEventListener("submit", function(dets){
-
+    
     dets.preventDefault()
     currentTodo.push({title:taskinput.value,description:descinput.value,imp:false});
     localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
     taskinput.value = "";
     descinput.value = "";
     fetchTodo();
-
+    
 })
 
 
 
 function fetchTodo(){
 
+    alltodo = document.querySelector(".alltodo");
+
     let sumAllTodo = "";
 
-    currentTodo.forEach(function(elem){
+    currentTodo.forEach(function(elem,idx){
 
         sumAllTodo = sumAllTodo + `<div class="todo">
                                     
@@ -77,8 +79,8 @@ function fetchTodo(){
 
                                         <h3>${elem.title}</h3>
                                         <div class="allbtn">
-                                            <button class="important">Mark as Important</button>
-                                            <button class="delete">Delete</button>
+                                            <button id="${idx}" class="important">Mark as Important</button>
+                                            <button id="${idx}" class="delete">Delete</button>
                                         </div>
                                         
                                     </div>
@@ -102,6 +104,27 @@ alltodo.innerHTML = sumAllTodo;
 
 fetchTodo();
 
+alltodo.addEventListener("click", function(dets){
+
+    if(dets.target.classList.contains("important")){
+        if(currentTodo[dets.target.id].imp == false){
+            currentTodo[dets.target.id].imp = true;
+            localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+        }
+        else{
+            currentTodo[dets.target.id].imp = false;
+            localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+        }
+        fetchTodo();
+    }
+
+    if(dets.target.classList.contains("delete")){
+        currentTodo.splice(dets.target.id,1)
+        localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+        fetchTodo();
+    }
+
+})
 
 
 
