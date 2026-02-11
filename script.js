@@ -73,7 +73,7 @@ function fetchTodo(){
 
     currentTodo.forEach(function(elem,idx){
 
-        sumAllTodo = sumAllTodo + `<div class="todo">
+        sumAllTodo = sumAllTodo + `<div id="${idx}" style="background-color: ${elem.imp ? `#3b83f65f` : `transparent`}" class="todo">
                                     
                                     <div class="top">
 
