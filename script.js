@@ -177,4 +177,17 @@ goalsinputs.forEach(function(goalinput){
 
 
 //motivational
-let api = "http://api.quotable.io/random";
+let quote = document.querySelector(".motivationwrapper .middle h1")
+let author = document.querySelector(".motivationwrapper .bottom p span")
+
+async function fetchQuote(){
+
+    let response = await fetch("http://api.quotable.io/random");
+    let data = await response.json();
+
+    quote.innerHTML = `<span>"</span> ${data.content} <span>"</span>`;
+    author.innerHTML = data.author;
+
+}
+
+fetchQuote();
