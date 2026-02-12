@@ -363,8 +363,60 @@ main {
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo::-webkit-scrollbar-thumb {
   background-color: var(--primary);
 }
-.renderelems .rendercards:nth-child(8) {
+.renderelems .rendercards:nth-child(6) {
   display: block;
+}
+.renderelems .rendercards:nth-child(6) main {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  gap: 10px;
+}
+.renderelems .rendercards:nth-child(6) main nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.renderelems .rendercards:nth-child(6) main nav button {
+  font-size: 1.2rem;
+  background-color: darkred;
+  border: 1px solid darkred;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.renderelems .rendercards:nth-child(6) main .motivationcontainer {
+  width: 100%;
+  height: 100%;
+  background-color: var(--card);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+.renderelems .rendercards:nth-child(6) main .motivationcontainer .motivationwrapper {
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4rem;
+}
+.renderelems .rendercards:nth-child(6) main .motivationcontainer .motivationwrapper .middle h1 span {
+  color: var(--primary);
+}
+.renderelems .rendercards:nth-child(6) main .motivationcontainer .motivationwrapper .bottom {
+  display: flex;
+  justify-content: end;
+}
+.renderelems .rendercards:nth-child(6) main .motivationcontainer .motivationwrapper .bottom span {
+  color: var(--primary);
 }
 .renderelems .rendercards:nth-child(8) main {
   width: 100%;

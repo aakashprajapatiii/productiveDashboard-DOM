@@ -174,3 +174,7 @@ goalsinputs.forEach(function(goalinput){
     })
 
 })
+
+
+//motivational
+let api = "http://api.quotable.io/random";
