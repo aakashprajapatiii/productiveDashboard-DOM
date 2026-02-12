@@ -130,6 +130,7 @@ alltodo.addEventListener("click", function(dets){
 
 //dailygoals
 let goalscontainer = document.querySelector(".goalscontainer")
+let goalsdata = JSON.parse(localStorage.getItem("goalsdata")) || {};
 
 let hours = Array.from({length:18},function(elem,idx){
 
@@ -142,11 +143,13 @@ function fetchDailyGoals(){
 
     let sumDailyGoals = "";
 
-    hours.forEach(function(elem){
+    hours.forEach(function(elem,idx){
 
-        sumDailyGoals = sumDailyGoals + `<div class="goal">
+        savedata = goalsdata[idx] || "";
+
+        sumDailyGoals = sumDailyGoals + `<div id="${idx}" class="goal">
                                 <p>${elem}</p>
-                                <input type="text" placeholder="--">
+                                <input id="${idx}" value="${savedata}" type="text" placeholder="--">
                             </div>`
 
     })
@@ -156,3 +159,18 @@ function fetchDailyGoals(){
 }
 
 fetchDailyGoals();
+
+
+
+let goalsinputs = document.querySelectorAll(".goalscontainer input");
+
+goalsinputs.forEach(function(goalinput){
+
+    goalinput.addEventListener("input", function(dets){
+
+        goalsdata[goalinput.id] = goalinput.value;
+        localStorage.setItem("goalsdata", JSON.stringify(goalsdata));
+
+    })
+
+})
