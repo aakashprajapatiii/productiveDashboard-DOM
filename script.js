@@ -25,8 +25,16 @@ function openfeature(){
         cards.addEventListener("click", function(dets){
 
             setTimeout(() => {
+
+                if(dets.target.id == 5){
+                    fetchQuote();
+                    renderelems.style.display = "block";
+                    rendercards[dets.target.id].style.display = "block";
+                }
+
                 renderelems.style.display = "block";
                 rendercards[dets.target.id].style.display = "block";
+
             }, 500);
 
         })
