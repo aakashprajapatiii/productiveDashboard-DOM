@@ -209,11 +209,19 @@ let allpagetime = document.querySelectorAll(".rendertimer p");
 let allstart = document.querySelectorAll(".start");
 let allpause = document.querySelectorAll(".pause");
 let allreset = document.querySelectorAll(".reset");
-let start;
+let start0;
+let start1;
+let start2;
 let btnindx = 0;
-let totalseconds = 25*60;
-let seconds = totalseconds%60;
-let totalminutes = totalseconds/60;
+let totalseconds0 = 25*60;
+let seconds0 = totalseconds0%60;
+let totalminutes0 = totalseconds0/60;
+let totalseconds1 = 5*60;
+let seconds1 = totalseconds1%60;
+let totalminutes1 = totalseconds1/60;
+let totalseconds2 = 15*60;
+let seconds2 = totalseconds2%60;
+let totalminutes2 = totalseconds2/60;
 
 
 
@@ -235,28 +243,31 @@ alltimebtn.forEach(function(timebtn){
         allrendertimer[dets.target.id].style.display = "block";
 
         if(dets.target.id == 0){
-            totalseconds = 25*60;
-            seconds = totalseconds%60;
-            totalminutes = totalseconds/60;
             btnindx = 0;
+            allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
-            clearInterval(start);
+            pausebtn();
+            clearInterval(start0);
+            clearInterval(start1);
+            clearInterval(start2);
         }
         if(dets.target.id == 1){
-            totalseconds = 5*60;
-            seconds = totalseconds%60;
-            totalminutes = totalseconds/60;
             btnindx = 1;
+            allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
-            clearInterval(start);
+            pausebtn();
+            clearInterval(start0);
+            clearInterval(start1);
+            clearInterval(start2);
         }
         if(dets.target.id == 2){
-            totalseconds = 15*60;
-            seconds = totalseconds%60;
-            totalminutes = totalseconds/60;
             btnindx = 2;
+            allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
-            clearInterval(start);
+            pausebtn();
+            clearInterval(start0);
+            clearInterval(start1);
+            clearInterval(start2);
         }
 
     })
@@ -264,20 +275,54 @@ alltimebtn.forEach(function(timebtn){
 })
 
 
-function timer(){
+function timer0(){
 
-    clearInterval(start);
+    clearInterval(start0);
 
-    start = setInterval(() => {
+    start0 = setInterval(() => {
         
-        totalseconds--;
-        seconds = totalseconds%60;
-        totalminutes = Math.floor(totalseconds/60);
-        allpagetime[btnindx].innerHTML = `${totalminutes}:${seconds}`;
-        console.log(totalseconds)
-        console.log(totalminutes)
-        if(totalminutes == 0 && seconds == 0){
-            clearInterval(start);
+        totalseconds0--;
+        seconds0 = totalseconds0%60;
+        totalminutes0 = Math.floor(totalseconds0/60);
+        allpagetime[btnindx].innerHTML = `${String(totalminutes0).padStart("2","0")}:${String(seconds0).padStart("2","0")}`;
+        if(totalminutes0 == 0 && seconds0 == 0){
+            clearInterval(start0);
+        }
+
+    }, 1000);
+
+}
+
+function timer1(){
+
+    clearInterval(start1);
+
+    start1 = setInterval(() => {
+        
+        totalseconds1--;
+        seconds1 = totalseconds1%60;
+        totalminutes1 = Math.floor(totalseconds1/60);
+        allpagetime[btnindx].innerHTML = `${String(totalminutes1).padStart("2","0")}:${String(seconds1).padStart("2","0")}`;
+        if(totalminutes1 == 0 && seconds1 == 0){
+            clearInterval(start1);
+        }
+
+    }, 1000);
+
+}
+
+function timer2(){
+
+    clearInterval(start2);
+
+    start2 = setInterval(() => {
+        
+        totalseconds2--;
+        seconds2 = totalseconds2%60;
+        totalminutes2 = Math.floor(totalseconds2/60);
+        allpagetime[btnindx].innerHTML = `${String(totalminutes2).padStart("2","0")}:${String(seconds2).padStart("2","0")}`;
+        if(totalminutes2 == 0 && seconds2 == 0){
+            clearInterval(start2);
         }
 
     }, 1000);
@@ -288,9 +333,49 @@ function timer(){
 function startbtn(){
 
     allstart[btnindx].addEventListener("click", function(){
-        timer();
+        
+        if(btnindx == 0){
+            timer0();
+            allstart[btnindx].style.pointerEvents = "none";
+        }
+
+        if(btnindx == 1){
+            timer1();
+            allstart[btnindx].style.pointerEvents = "none";
+        }
+
+        if(btnindx == 2){
+            timer2();
+            allstart[btnindx].style.pointerEvents = "none";
+        }
+
     })
 
 }
 
 startbtn();
+
+function pausebtn(){
+
+    allpause[btnindx].addEventListener("click", function(){
+        
+        if(btnindx == 0){
+            allstart[btnindx].style.pointerEvents = "auto";
+            clearInterval(start0);
+        }
+
+        if(btnindx == 1){
+            allstart[btnindx].style.pointerEvents = "auto";
+            clearInterval(start1);
+        }
+
+        if(btnindx == 2){
+            allstart[btnindx].style.pointerEvents = "auto";
+            clearInterval(start2);
+        }
+
+    })
+
+}
+
+pausebtn();
