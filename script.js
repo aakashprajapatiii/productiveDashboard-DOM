@@ -205,6 +205,17 @@ fetchQuote();
 //pomodoro
 let alltimebtn = document.querySelectorAll(".timebtn");
 let allrendertimer = document.querySelectorAll(".rendertimer");
+let allpagetime = document.querySelectorAll(".rendertimer p");
+let allstart = document.querySelectorAll(".start");
+let allpause = document.querySelectorAll(".pause");
+let allreset = document.querySelectorAll(".reset");
+let start;
+let btnindx = 0;
+let totalseconds = 25*60;
+let seconds = totalseconds%60;
+let totalminutes = totalseconds/60;
+
+
 
 
 alltimebtn.forEach(function(timebtn){
@@ -223,6 +234,63 @@ alltimebtn.forEach(function(timebtn){
 
         allrendertimer[dets.target.id].style.display = "block";
 
+        if(dets.target.id == 0){
+            totalseconds = 25*60;
+            seconds = totalseconds%60;
+            totalminutes = totalseconds/60;
+            btnindx = 0;
+            startbtn();
+            clearInterval(start);
+        }
+        if(dets.target.id == 1){
+            totalseconds = 5*60;
+            seconds = totalseconds%60;
+            totalminutes = totalseconds/60;
+            btnindx = 1;
+            startbtn();
+            clearInterval(start);
+        }
+        if(dets.target.id == 2){
+            totalseconds = 15*60;
+            seconds = totalseconds%60;
+            totalminutes = totalseconds/60;
+            btnindx = 2;
+            startbtn();
+            clearInterval(start);
+        }
+
     })
 
 })
+
+
+function timer(){
+
+    clearInterval(start);
+
+    start = setInterval(() => {
+        
+        totalseconds--;
+        seconds = totalseconds%60;
+        totalminutes = Math.floor(totalseconds/60);
+        allpagetime[btnindx].innerHTML = `${totalminutes}:${seconds}`;
+        console.log(totalseconds)
+        console.log(totalminutes)
+        if(totalminutes == 0 && seconds == 0){
+            clearInterval(start);
+        }
+
+    }, 1000);
+
+}
+
+
+function startbtn(){
+
+    allstart[btnindx].addEventListener("click", function(){
+        timer();
+    })
+
+}
+
+startbtn();
