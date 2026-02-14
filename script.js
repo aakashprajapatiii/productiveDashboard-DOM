@@ -199,3 +199,6 @@ async function fetchQuote(){
 }
 
 fetchQuote();
+
+
+
