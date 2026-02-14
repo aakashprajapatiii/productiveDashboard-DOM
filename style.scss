@@ -562,7 +562,6 @@ main {
 
                         .timebtn:hover {
                             color: var(--text);
-                            border-bottom: 2px solid var(--primary);
                         }
 
                         .active {
@@ -605,10 +604,18 @@ main {
                                         padding: 0.7rem 1.5rem;
                                         font-size: 1.5rem;
                                         border-radius: 10px;
+                                        cursor: pointer;
+                                    }
 
+                                    .timefuncbtn:active {
+                                        scale: 0.95;
                                     }
                                 }
                             }
+                        }
+
+                        .rendertimer:nth-child(1){
+                            display: block;
                         }
                     }
                 }

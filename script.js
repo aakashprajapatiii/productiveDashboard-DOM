@@ -202,3 +202,27 @@ fetchQuote();
 
 
 
+//pomodoro
+let alltimebtn = document.querySelectorAll(".timebtn");
+let allrendertimer = document.querySelectorAll(".rendertimer");
+
+
+alltimebtn.forEach(function(timebtn){
+
+    timebtn.addEventListener("click", function(dets){
+
+        alltimebtn.forEach(function(timebtn){
+            timebtn.classList.remove("active");
+        })
+
+        timebtn.classList.add("active");
+
+        allrendertimer.forEach(function(rendertimer){
+            rendertimer.style.display = "none";
+        })
+
+        allrendertimer[dets.target.id].style.display = "block";
+
+    })
+
+})

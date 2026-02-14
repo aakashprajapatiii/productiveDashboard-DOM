@@ -480,7 +480,6 @@ main {
 }
 .renderelems .rendercards:nth-child(7) main .pomodorocontainer .pomodorowrapper .alltimebtn .timebtn:hover {
   color: var(--text);
-  border-bottom: 2px solid var(--primary);
 }
 .renderelems .rendercards:nth-child(7) main .pomodorocontainer .pomodorowrapper .alltimebtn .active {
   color: var(--text);
@@ -519,6 +518,13 @@ main {
   padding: 0.7rem 1.5rem;
   font-size: 1.5rem;
   border-radius: 10px;
+  cursor: pointer;
+}
+.renderelems .rendercards:nth-child(7) main .pomodorocontainer .pomodorowrapper .allrendertimer .rendertimer section .alltimerfunc .timefuncbtn:active {
+  scale: 0.95;
+}
+.renderelems .rendercards:nth-child(7) main .pomodorocontainer .pomodorowrapper .allrendertimer .rendertimer:nth-child(1) {
+  display: block;
 }
 .renderelems .rendercards:nth-child(8) main {
   width: 100%;
