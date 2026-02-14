@@ -225,7 +225,7 @@ let totalminutes2 = totalseconds2/60;
 
 
 
-
+//select active page and pages button
 alltimebtn.forEach(function(timebtn){
 
     timebtn.addEventListener("click", function(dets){
@@ -247,6 +247,7 @@ alltimebtn.forEach(function(timebtn){
             allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
             pausebtn();
+            resetbtn();
             clearInterval(start0);
             clearInterval(start1);
             clearInterval(start2);
@@ -256,6 +257,7 @@ alltimebtn.forEach(function(timebtn){
             allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
             pausebtn();
+            resetbtn();
             clearInterval(start0);
             clearInterval(start1);
             clearInterval(start2);
@@ -265,6 +267,7 @@ alltimebtn.forEach(function(timebtn){
             allstart[btnindx].style.pointerEvents = "auto";
             startbtn();
             pausebtn();
+            resetbtn();
             clearInterval(start0);
             clearInterval(start1);
             clearInterval(start2);
@@ -275,6 +278,7 @@ alltimebtn.forEach(function(timebtn){
 })
 
 
+//timer0
 function timer0(){
 
     clearInterval(start0);
@@ -293,6 +297,7 @@ function timer0(){
 
 }
 
+//timer1
 function timer1(){
 
     clearInterval(start1);
@@ -311,6 +316,7 @@ function timer1(){
 
 }
 
+//timer2
 function timer2(){
 
     clearInterval(start2);
@@ -330,6 +336,7 @@ function timer2(){
 }
 
 
+//allstartbtn
 function startbtn(){
 
     allstart[btnindx].addEventListener("click", function(){
@@ -355,6 +362,7 @@ function startbtn(){
 
 startbtn();
 
+//allpausebtn
 function pausebtn(){
 
     allpause[btnindx].addEventListener("click", function(){
@@ -379,3 +387,41 @@ function pausebtn(){
 }
 
 pausebtn();
+
+//allresetbtn
+function resetbtn(){
+
+    allreset[btnindx].addEventListener("click", function(){
+        
+        if(btnindx == 0){
+            clearInterval(start0);
+            allstart[btnindx].style.pointerEvents = "auto";
+            totalseconds0 = 25*60;
+            let seconds0 = totalseconds0%60;
+            let totalminutes0 = totalseconds0/60;
+            allpagetime[btnindx].innerHTML = `${String(totalminutes0).padStart("2","0")}:${String(seconds0).padStart("2","0")}`;
+        }
+
+        if(btnindx == 1){
+            clearInterval(start1)
+            allstart[btnindx].style.pointerEvents = "auto";
+            totalseconds1 = 5*60;
+            let seconds1 = totalseconds1%60;
+            let totalminutes1 = totalseconds1/60;
+            allpagetime[btnindx].innerHTML = `${String(totalminutes1).padStart("2","0")}:${String(seconds1).padStart("2","0")}`;
+        }
+
+        if(btnindx == 2){
+            clearInterval(start2)
+            allstart[btnindx].style.pointerEvents = "auto";
+            totalseconds2 = 15*60;
+            let seconds2 = totalseconds2%60;
+            let totalminutes2 = totalseconds2/60;
+            allpagetime[btnindx].innerHTML = `${String(totalminutes2).padStart("2","0")}:${String(seconds2).padStart("2","0")}`;
+        }
+
+    })
+
+}
+
+resetbtn();
