@@ -430,14 +430,71 @@ resetbtn();
 
 //weather
 let apikey = `33597118508b4cbda0b181951261502`;
+let temp = document.querySelector(".temp");
+let condition = document.querySelector(".condition");
+let feeltemp = document.querySelector(".feelstemp");
+let region = document.querySelector(".weatherwrapper h1");
+let humidity = document.querySelector(".humidity h1");
+let heatidx = document.querySelector(".heatidx h1");
+let uv = document.querySelector(".uv h1");
+let pressure = document.querySelector(".pressure h1");
+let precipi = document.querySelector(".precipi h1");
+let dew = document.querySelector(".dew h1");
+let statusuv = "low";
+let cityform = document.querySelector(".searchcity form");
+let cityinput = document.querySelector(".searchcity input");
 let city = "New Delhi";
 
 
+//input city from user
+cityform.addEventListener("submit", function(dets){
+
+    dets.preventDefault();
+    city = cityinput.value;
+    fetchweather();
+    cityinput.value = "";
+
+})
+
+
+//status checking
+if(uv<2){
+    statusuv = "low";
+}
+else if(uv<5){
+    statusuv = "moderate";
+}
+else if(uv<7){
+    statusuv = "high";
+}
+else if(uv<10){
+    statusuv = "very high";
+}
+else if(uv>10){
+    statusuv = "extreme";
+}
+
+
+
+//data update
 async function fetchweather(){
 
     let response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${apikey}&q=${city}`)
     let data = await response.json();
-    console.log(data);
+    
+    temp.innerHTML = `${data.current.temp_c}<span>°C</span>`;
+    condition.innerHTML = `${data.current.condition.text}`;
+    condition.innerHTML = `${data.current.condition.text}`;
+    feeltemp.innerHTML = `Feels like  ${data.current.feelslike_c}°C`;
+
+    region.innerHTML = `${data.location.name}, ${data.location.region}`;
+    
+    humidity.innerHTML = `${data.current.humidity} <span>%</span>`;
+    heatidx.innerHTML = `${data.current.heatindex_c} <span>°C</span>`;
+    uv.innerHTML = `${data.current.uv} <span>${statusuv}</span>`;
+    pressure.innerHTML = `${data.current.pressure_mb} <span>mBar</span>`;
+    precipi.innerHTML = `${data.current.precip_mm} <span>mm</span>`;
+    dew.innerHTML = `${data.current.dewpoint_c} <span>°C</span>`;
 
 }
 

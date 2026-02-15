@@ -483,12 +483,8 @@ main {
 
                         .searchcity{
                             width: 100%;
-                            display: flex;
-                            justify-content: space-between;
-                            gap: 2rem;
 
                             input {
-                                width: 80%;
                                 background-color: var(--card);
                                 color: var(--text);
                                 border: 1px solid var(--primary);

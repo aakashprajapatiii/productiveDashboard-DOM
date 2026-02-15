@@ -419,12 +419,8 @@ main {
 }
 .renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity {
   width: 100%;
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
 }
 .renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity input {
-  width: 80%;
   background-color: var(--card);
   color: var(--text);
   border: 1px solid var(--primary);
