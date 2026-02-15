@@ -365,6 +365,159 @@ main {
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo::-webkit-scrollbar-thumb {
   background-color: var(--primary);
 }
+.renderelems .rendercards:nth-child(5) {
+  display: block;
+}
+.renderelems .rendercards:nth-child(5) main {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: space-between;
+}
+.renderelems .rendercards:nth-child(5) main nav {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+.renderelems .rendercards:nth-child(5) main nav button {
+  font-size: 1.2rem;
+  background-color: darkred;
+  border: 1px solid darkred;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer {
+  width: 100%;
+  height: 100%;
+  background-color: var(--card);
+  border-radius: 10px;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 1rem;
+  border-radius: 10px;
+  background-color: var(--bg);
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left {
+  width: 70%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity input {
+  width: 80%;
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--primary);
+  font-size: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 5px;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity button {
+  color: var(--text);
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  font-size: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all ease 0.3s;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity button:hover {
+  background-color: transparent;
+  color: var(--primary);
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity button:hover i {
+  background-color: transparent;
+  color: var(--primary);
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .searchcity button:active {
+  scale: 0.95;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .temperature {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .temperature .temp {
+  font-size: 8rem;
+  line-height: 0;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .temperature .temp span {
+  font-size: 2rem;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .temperature .tempwrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  opacity: 0.8;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails {
+  width: 100%;
+  display: grid;
+  grid-gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  grid-template-areas: "humidity heat uv" "pressure precipi dew";
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail {
+  background-color: var(--card);
+  padding: 1rem;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail h1 {
+  text-align: center;
+  text-transform: lowercase;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail h1 span {
+  font-size: 1.5rem;
+  opacity: 0.6;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(1) {
+  grid-area: humidity;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(2) {
+  grid-area: heat;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(3) {
+  grid-area: uv;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(4) {
+  grid-area: pressure;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(5) {
+  grid-area: precipi;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .left .tempdetails .detail:nth-child(6) {
+  grid-area: dew;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .right {
+  width: 30%;
+  height: 100%;
+}
 .renderelems .rendercards:nth-child(6) main {
   width: 100%;
   height: 100%;
@@ -416,9 +569,6 @@ main {
 }
 .renderelems .rendercards:nth-child(6) main .motivationcontainer .motivationwrapper .bottom span {
   color: var(--primary);
-}
-.renderelems .rendercards:nth-child(7) {
-  display: block;
 }
 .renderelems .rendercards:nth-child(7) main {
   width: 100%;

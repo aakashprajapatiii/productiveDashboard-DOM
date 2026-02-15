@@ -425,3 +425,20 @@ function resetbtn(){
 }
 
 resetbtn();
+
+
+
+//weather
+let apikey = `33597118508b4cbda0b181951261502`;
+let city = "New Delhi";
+
+
+async function fetchweather(){
+
+    let response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${apikey}&q=${city}`)
+    let data = await response.json();
+    console.log(data);
+
+}
+
+fetchweather();
