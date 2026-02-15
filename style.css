@@ -517,6 +517,23 @@ main {
 .renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .right {
   width: 30%;
   height: 100%;
+  display: flex;
+  justify-content: start;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .right .timecontainer {
+  width: 100%;
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  justify-content: start;
+  align-items: end;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .right .timecontainer h2 {
+  opacity: 0.6;
+}
+.renderelems .rendercards:nth-child(5) main .weathercontainer .weatherwrapper .right .timecontainer p {
+  font-size: 3rem;
+  font-weight: 600;
 }
 .renderelems .rendercards:nth-child(6) main {
   width: 100%;

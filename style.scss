@@ -603,6 +603,26 @@ main {
                     .right{
                         width: 30%;
                         height: 100%;
+                        display: flex;
+                        justify-content: start;
+
+                        .timecontainer{
+                            width: 100%;
+                            display: flex;
+                            gap: 1rem;
+                            flex-direction: column;
+                            justify-content: start;
+                            align-items: end;
+
+                            h2{
+                                opacity: 0.6;
+                            }
+                            
+                            p{
+                                font-size: 3rem;
+                                font-weight: 600;
+                            }
+                        }
                     }
                 }
             }
