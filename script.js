@@ -499,3 +499,57 @@ async function fetchweather(){
 }
 
 fetchweather();
+
+
+
+//time and date
+let time = document.querySelector(".timecontainer .time");
+let date = document.querySelector(".timecontainer .date");
+let day = document.querySelector(".timecontainer .day");
+
+
+function fetchdateandtime(){
+
+    const months = [
+    "January", "February", "March", "April",
+    "May", "June", "July", "August",
+    "September", "October", "November", "December"
+    ];
+    const week = [
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday"
+    ];
+
+    var data = new Date();
+    var tarik = data.getDate();
+    var month = months[data.getMonth()];
+    var year = data.getFullYear();
+    var din = week[data.getDay()];
+    var hours = data.getHours();
+    var min = data.getMinutes();
+    var sec= data.getSeconds();
+
+    
+    if(hours>12){
+        time.innerHTML = `${String(hours-12).padStart("2","0")}:${String(min).padStart("2","0")}:${String(sec).padStart("2","0")} PM`;
+    }
+    else{
+        time.innerHTML = `${String(hours).padStart("2","0")}:${String(min).padStart("2","0")}:${String(sec).padStart("2","0")} AM`;
+    }
+    
+    date.innerHTML = `${tarik} ${month}, ${year}`;
+    day.innerHTML = `${din}`;
+
+}
+
+
+setInterval(() => {
+    
+    fetchdateandtime();
+
+}, 1000);
