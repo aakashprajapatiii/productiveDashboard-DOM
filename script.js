@@ -26,14 +26,22 @@ function openfeature(){
 
             setTimeout(() => {
 
+                if(dets.target.id == 2){
+                    renderelems.style.display = "none";
+                    rendercards[dets.target.id].style.display = "none";
+                    window.open("https://pianoverse.netlify.app", "_blank");
+                }
+
                 if(dets.target.id == 5){
                     fetchQuote();
                     renderelems.style.display = "block";
                     rendercards[dets.target.id].style.display = "block";
                 }
 
-                renderelems.style.display = "block";
-                rendercards[dets.target.id].style.display = "block";
+                if(dets.target.id == 3 || dets.target.id == 4 || dets.target.id == 6 || dets.target.id == 7){
+                    renderelems.style.display = "block";
+                    rendercards[dets.target.id].style.display = "block";
+                }
 
             }, 500);
 
@@ -556,13 +564,14 @@ setInterval(() => {
 
 
 
+//mode change
 let modetype = "dark";
 let mode = document.querySelector(".mode");
 let modebtn = document.querySelector(".modebtn");
 let rootelem = document.documentElement;
 
 
-modebtn,addEventListener("click", function(){
+modebtn.addEventListener("click", function(){
 
     if(modetype == "dark"){
 
