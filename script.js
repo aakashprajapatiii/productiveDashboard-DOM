@@ -553,3 +553,40 @@ setInterval(() => {
     fetchdateandtime();
 
 }, 1000);
+
+
+
+let modetype = "dark";
+let mode = document.querySelector(".mode");
+let modebtn = document.querySelector(".modebtn");
+let rootelem = document.documentElement;
+
+
+modebtn,addEventListener("click", function(){
+
+    if(modetype == "dark"){
+
+        rootelem.style.setProperty("--bg", "#9aa3ad");
+        rootelem.style.setProperty("--card", "#a5adb7");
+        rootelem.style.setProperty("--primary", "#3b82f6");
+        rootelem.style.setProperty("--text", "#111827");
+        rootelem.style.setProperty("--muted", "#3f4a59");
+
+        modetype = "light";
+        mode.innerHTML = "Light Mode";
+
+    }
+    else{
+
+        rootelem.style.setProperty("--bg", "#0f172a");
+        rootelem.style.setProperty("--card", "#1e293b");
+        rootelem.style.setProperty("--primary", "#3b82f6");
+        rootelem.style.setProperty("--text", "#e5e7eb");
+        rootelem.style.setProperty("--muted", "#94a3b8");
+
+        modetype = "dark";
+        mode.innerHTML = "Dark Mode";
+
+    }
+
+})

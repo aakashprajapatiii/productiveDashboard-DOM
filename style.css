@@ -97,7 +97,6 @@ main {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  pointer-events: none;
 }
 .grid .allcards:nth-child(1) .bottom {
   display: flex;
@@ -364,9 +363,6 @@ main {
 }
 .renderelems .rendercards:nth-child(4) main .todocontainer .alltodo::-webkit-scrollbar-thumb {
   background-color: var(--primary);
-}
-.renderelems .rendercards:nth-child(5) {
-  display: block;
 }
 .renderelems .rendercards:nth-child(5) main {
   width: 100%;
