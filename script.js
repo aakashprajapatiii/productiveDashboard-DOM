@@ -54,6 +54,30 @@ function openfeature(){
 openfeature();
 
 
+//user fetching
+let userinput;
+let username;
+username = JSON.parse(localStorage.getItem("user")) || "";
+
+
+if(username){
+    console.log(username);
+}
+else{
+
+    userinput = prompt("Enter Your name : ");
+
+    if(userinput == "" || userinput == null){
+        username = "Guest";
+        localStorage.setItem(`user`, JSON.stringify(username));        
+    }
+    else{
+        username = userinput.trim();
+        localStorage.setItem(`user`, JSON.stringify(username));
+    }
+    
+}
+
 
 
 //todo
@@ -64,15 +88,21 @@ let descinput = document.querySelector(".addtodo form textarea");
 
 currentTodo = [];
 
-if(localStorage.getItem("currentTodo")){
-    currentTodo = JSON.parse(localStorage.getItem("currentTodo"));
+function refetchtododata(){
+
+    if(localStorage.getItem(`${username}currentTodo`)){
+        currentTodo = JSON.parse(localStorage.getItem(`${username}currentTodo`));
+    }
+
 }
+
+refetchtododata();
 
 form.addEventListener("submit", function(dets){
     
     dets.preventDefault()
     currentTodo.push({title:taskinput.value,description:descinput.value,imp:false});
-    localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+    localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
     taskinput.value = "";
     descinput.value = "";
     fetchTodo();
@@ -125,18 +155,18 @@ alltodo.addEventListener("click", function(dets){
     if(dets.target.classList.contains("important")){
         if(currentTodo[dets.target.id].imp == false){
             currentTodo[dets.target.id].imp = true;
-            localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+            localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
         }
         else{
             currentTodo[dets.target.id].imp = false;
-            localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+            localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
         }
         fetchTodo();
     }
 
     if(dets.target.classList.contains("delete")){
         currentTodo.splice(dets.target.id,1)
-        localStorage.setItem("currentTodo", JSON.stringify(currentTodo));
+        localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
         fetchTodo();
     }
 
@@ -145,8 +175,16 @@ alltodo.addEventListener("click", function(dets){
 
 
 //dailygoals
-let goalscontainer = document.querySelector(".goalscontainer")
-let goalsdata = JSON.parse(localStorage.getItem("goalsdata")) || {};
+let goalscontainer = document.querySelector(".goalscontainer");
+let goalsdata;
+
+function refetchgoalsdata(){
+
+    goalsdata = JSON.parse(localStorage.getItem(`${username}goalsdata`)) || {};
+
+}
+
+refetchgoalsdata();
 
 let hours = Array.from({length:18},function(elem,idx){
 
@@ -185,7 +223,7 @@ goalsinputs.forEach(function(goalinput){
     goalinput.addEventListener("input", function(dets){
 
         goalsdata[goalinput.id] = goalinput.value;
-        localStorage.setItem("goalsdata", JSON.stringify(goalsdata));
+        localStorage.setItem(`${username}goalsdata`, JSON.stringify(goalsdata));
 
     })
 
