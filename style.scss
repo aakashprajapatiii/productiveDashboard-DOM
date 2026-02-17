@@ -1,968 +1,984 @@
 :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --primary: #3b82f6;
-    --text: #e5e7eb;
-    --muted: #94a3b8;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --primary: #3b82f6;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
 }
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, Helvetica, sans-serif;
-    color: var(--text);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
 }
 
 html,
 body {
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg);
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg);
 }
 
 h1 {
-    font-size: 2.5rem;
-    text-transform: capitalize;
+  font-size: 2.5rem;
+  text-transform: capitalize;
 }
 
 h2 {
-    font-size: 2rem;
+  font-size: 2rem;
 }
 
 h3 {
-    color: var(--muted);
-    font-size: 1.6rem;
+  color: var(--muted);
+  font-size: 1.6rem;
 }
 
 .p1 {
-    font-size: 1rem;
-    color: var(--muted);
+  font-size: 1rem;
+  color: var(--muted);
 }
 
 p {
-    font-size: 1.2rem;
-    opacity: 0.9;
+  font-size: 1.2rem;
+  opacity: 0.9;
 }
 
 html {
-    font-size: clamp(14px, 1vw, 18px);
+  font-size: clamp(14px, 1vw, 18px);
 }
 
 main {
-    background-color: var(--bg);
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 2rem 0rem;
+  background-color: var(--bg);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0rem;
 }
 
 .grid {
-    background-color: var(--bg);
-    width: 90%;
+  background-color: var(--bg);
+  width: 90%;
+  border-radius: 10px;
+  display: grid;
+  grid-gap: 10px;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto;
+  grid-template-areas:
+    "info"
+    "mode"
+    "pianobreak"
+    "todo"
+    "weather"
+    "motivation"
+    "pomodoro"
+    "dailygoals";
+
+  .allcards {
+    background-color: var(--card);
     border-radius: 10px;
-    display: grid;
-    grid-gap: 10px;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-    grid-template-areas:
-        "info"
-        "mode"
-        "pianobreak"
-        "todo"
-        "weather"
-        "motivation"
-        "pomodoro"
-        "dailygoals";
+    padding: 2rem;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all ease 0.4s;
 
-    .allcards {
-        background-color: var(--card);
-        border-radius: 10px;
-        padding: 2rem;
-        cursor: pointer;
-        position: relative;
-        overflow: hidden;
-        transition: all ease 0.4s;
+    .effect {
+      position: absolute;
+      right: -5%;
+      bottom: 0%;
+      width: 5%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, #3b83f695);
+      transition: all ease 0.3s;
+    }
+  }
 
-        .effect {
-            position: absolute;
-            right: -5%;
-            bottom: 0%;
-            width: 5%;
-            height: 100%;
-            background: linear-gradient(to right, transparent, #3b83f695);
-            transition: all ease 0.3s;
-        }
+  .allcards:nth-child(1) {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    .top {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
     }
 
-    .allcards:nth-child(1) {
-        grid-area: info;
+    .bottom {
+      display: flex;
+      flex-direction: row;
+      gap: 1rem;
+      justify-content: space-between;
+
+      .left {
         display: flex;
         flex-direction: column;
-        gap: 4rem;
+        gap: 0.5rem;
+        pointer-events: none;
+      }
 
-        .top {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .bottom {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            pointer-events: none;
-        }
-    }
-
-    .allcards:nth-child(2) {
-        grid-area: mode;
+      .right {
         display: flex;
-        flex-direction: column;
-        gap: 4rem;
+        align-items: end;
+        justify-content: end;
 
         button {
-            width: fit-content;
-            background-color: var(--card);
-            padding: 0.7rem 1.5rem;
-            font-size: 1.2rem;
-            border: 1px solid var(--primary);
-            border-radius: 10px;
-            cursor: pointer;
+          white-space: nowrap;
+          width: fit-content;
+          background-color: var(--card);
+          padding: 0.7rem 1.5rem;
+          font-size: 1.2rem;
+          border: 1px solid var(--primary);
+          border-radius: 10px;
+          cursor: pointer;
         }
+      }
     }
+  }
 
-    .allcards:nth-child(3) {
-        grid-area: pianobreak;
+  .allcards:nth-child(2) {
+    grid-area: mode;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    button {
+      width: fit-content;
+      background-color: var(--card);
+      padding: 0.7rem 1.5rem;
+      font-size: 1.2rem;
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  }
+
+  .allcards:nth-child(3) {
+    grid-area: pianobreak;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    .middle {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+
+      .ri-piano-grand-fill {
+        font-size: 8rem;
+      }
+    }
+  }
+
+  .allcards:nth-child(4) {
+    grid-area: todo;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+
+    .middle {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 1rem;
+      pointer-events: none;
+
+      .ri-file-list-3-fill {
+        font-size: 2rem;
+      }
+
+      .list {
+        width: 100%;
         display: flex;
         flex-direction: column;
-        gap: 4rem;
-
-        .middle {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-
-            .ri-piano-grand-fill {
-                font-size: 8rem;
-            }
-        }
+        justify-content: center;
+        align-items: center;
+      }
     }
+  }
 
-    .allcards:nth-child(4) {
-        grid-area: todo;
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
+  .allcards:nth-child(5) {
+    grid-area: weather;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 
-        .middle {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 1rem;
-            pointer-events: none;
+    .bottom {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
 
-            .ri-file-list-3-fill {
-                font-size: 2rem;
-            }
-
-            .list {
-                width: 100%;
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-            }
-        }
+      .ri-temp-hot-line {
+        font-size: 8rem;
+      }
     }
+  }
 
-    .allcards:nth-child(5) {
-        grid-area: weather;
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
+  .allcards:nth-child(6) {
+    grid-area: motivation;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 
-        .bottom {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-
-            .ri-temp-hot-line {
-                font-size: 8rem;
-            }
-        }
+    span {
+      color: var(--primary);
     }
+  }
 
-    .allcards:nth-child(6) {
-        grid-area: motivation;
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
+  .allcards:nth-child(7) {
+    grid-area: pomodoro;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 
-        span {
-            color: var(--primary);
-        }
+    .bottom {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+
+      .ri-timer-flash-fill {
+        font-size: 8rem;
+      }
     }
+  }
 
-    .allcards:nth-child(7) {
-        grid-area: pomodoro;
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
+  .allcards:nth-child(8) {
+    grid-area: dailygoals;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 
-        .bottom {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
+    .bottom {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
 
-            .ri-timer-flash-fill {
-                font-size: 8rem;
-            }
-        }
+      .ri-target-fill {
+        font-size: 8rem;
+      }
     }
-
-    .allcards:nth-child(8) {
-        grid-area: dailygoals;
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
-
-        .bottom {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            pointer-events: none;
-
-            .ri-target-fill {
-                font-size: 8rem;
-            }
-        }
-    }
+  }
 }
 
 .renderelems {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  position: absolute;
+  top: 0%;
+  left: 0%;
+  display: block;
+
+  .rendercards {
     width: 100%;
-    display: flex;
-    flex-direction: column;
+    height: 100vh;
+    padding: 2rem;
+    border-radius: 10px;
     background-color: var(--bg);
     position: absolute;
-    top: 0%;
-    left: 0%;
-    display: block;
+    display: none;
+  }
 
-    .rendercards {
+  .rendercards:nth-child(4) {
+    main {
+      width: 100%;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+      justify-content: space-between;
+
+      nav {
         width: 100%;
-        height: 100vh;
-        padding: 2rem;
-        border-radius: 10px;
-        background-color: var(--bg);
-        position: absolute;
-        display: none;
-    }
+        display: flex;
+        justify-content: space-between;
 
-    // .rendercards:nth-child(1){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(2){
-    //     display: none;
-    // }
-    // .rendercards:nth-child(3){
-    //     display: none;
-    // }
-    .rendercards:nth-child(4) {
-        main {
-            width: 100%;
-            height: 100%;
-            padding: 2rem;
-            display: flex;
-            gap: 10px;
-            flex-direction: column;
-            justify-content: space-between;
-
-            nav {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    font-size: 1.2rem;
-                    background-color: darkred;
-                    border: 1px solid darkred;
-                    padding: 0.7rem 1.5rem;
-                    border-radius: 10px;
-                    cursor: pointer;
-                }
-            }
-
-            .todocontainer {
-                width: 100%;
-                height: 95%;
-                display: flex;
-                gap: 10px;
-                justify-content: center;
-                align-items: center;
-
-                .addtodo {
-                    width: 30%;
-                    height: 100%;
-                    border-radius: 10px;
-                    padding: 1rem;
-                    background-color: var(--card);
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-
-                    form {
-                        width: 100%;
-                        display: flex;
-                        flex-direction: column;
-                        gap: 1rem;
-
-                        input {
-                            background-color: var(--bg);
-                            color: var(--text);
-                            border: 1px solid var(--primary);
-                            font-size: 1.5rem;
-                            padding: 0.7rem 1.5rem;
-                            border: none;
-                            border-radius: 5px;
-                        }
-
-                        textarea {
-                            background-color: var(--bg);
-                            color: var(--text);
-                            border: 1px solid var(--primary);
-                            font-size: 1.5rem;
-                            padding: 0.7rem 1.5rem;
-                            border: none;
-                            border-radius: 5px;
-                        }
-
-                        button {
-                            color: var(--text);
-                            background-color: var(--primary);
-                            border: 1px solid var(--primary);
-                            font-size: 1.5rem;
-                            padding: 0.7rem 1.5rem;
-                            border-radius: 5px;
-                            cursor: pointer;
-                            transition: all ease 0.3s;
-                        }
-                    }
-                }
-
-                .alltodo {
-                    width: 70%;
-                    height: 100%;
-                    border-radius: 10px;
-                    padding: 2rem 0rem;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: start;
-                    gap: 1.5rem;
-                    background-color: var(--card);
-                    overflow: auto;
-
-                    .todo {
-                        display: flex;
-                        flex-direction: column;
-                        gap: 1rem;
-                        padding: 1rem 2rem;
-
-                        .top {
-                            display: flex;
-                            justify-content: space-between;
-
-                            .allbtn {
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                gap: 1rem;
-
-                                button {
-                                    font-size: 1rem;
-                                    color: var(--text);
-                                    background-color: transparent;
-                                    border: 0.5px solid var(--primary);
-                                    padding: 0.5rem 1rem;
-                                    border-radius: 5px;
-                                    cursor: pointer;
-                                }
-                            }
-                        }
-
-                        .bottom {
-                            text-align: start;
-                        }
-
-                        .effect {
-                            width: 100%;
-                            height: 1px;
-                            background-color: var(--primary);
-                            opacity: 0.6;
-                        }
-                    }
-                }
-
-                .alltodo::-webkit-scrollbar {
-                    background-color: var(--muted);
-                }
-
-                .alltodo::-webkit-scrollbar-thumb {
-                    background-color: var(--primary);
-                }
-            }
+        button {
+          font-size: 1.2rem;
+          background-color: darkred;
+          border: 1px solid darkred;
+          padding: 0.7rem 1.5rem;
+          border-radius: 10px;
+          cursor: pointer;
         }
-    }
+      }
 
-    .rendercards:nth-child(5){
-        main{
+      .todocontainer {
+        width: 100%;
+        height: 95%;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        align-items: center;
+
+        .addtodo {
+          width: 30%;
+          height: 100%;
+          border-radius: 10px;
+          padding: 1rem;
+          background-color: var(--card);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+
+          form {
             width: 100%;
-            height: 100%;
-            padding: 2rem;
             display: flex;
             flex-direction: column;
-            gap: 10px;
-            justify-content: space-between;
+            gap: 1rem;
 
-            nav{
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    font-size: 1.2rem;
-                    background-color: darkred;
-                    border: 1px solid darkred;
-                    padding: 0.7rem 1.5rem;
-                    border-radius: 10px;
-                    cursor: pointer;
-                }
+            input {
+              background-color: var(--bg);
+              color: var(--text);
+              border: 1px solid var(--primary);
+              font-size: 1.5rem;
+              padding: 0.7rem 1.5rem;
+              border: none;
+              border-radius: 5px;
             }
 
-            .weathercontainer{
-                width: 100%;
-                height: 100%;
-                background-color: var(--card);
-                border-radius: 10px;
-                padding: 2rem;
+            textarea {
+              background-color: var(--bg);
+              color: var(--text);
+              border: 1px solid var(--primary);
+              font-size: 1.5rem;
+              padding: 0.7rem 1.5rem;
+              border: none;
+              border-radius: 5px;
+            }
+
+            button {
+              color: var(--text);
+              background-color: var(--primary);
+              border: 1px solid var(--primary);
+              font-size: 1.5rem;
+              padding: 0.7rem 1.5rem;
+              border-radius: 5px;
+              cursor: pointer;
+              transition: all ease 0.3s;
+            }
+          }
+        }
+
+        .alltodo {
+          width: 70%;
+          height: 100%;
+          border-radius: 10px;
+          padding: 2rem 0rem;
+          display: flex;
+          flex-direction: column;
+          justify-content: start;
+          gap: 1.5rem;
+          background-color: var(--card);
+          overflow: auto;
+
+          .todo {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem 2rem;
+
+            .top {
+              display: flex;
+              justify-content: space-between;
+
+              .allbtn {
                 display: flex;
                 justify-content: center;
                 align-items: center;
-
-                .weatherwrapper{
-                    width: 100%;
-                    height: 100%;
-                    display: flex;
-                    justify-content: space-between;
-                    gap: 10px;
-                    padding: 1rem;
-                    border-radius: 10px;
-                    background-color: var(--bg);
-
-                    .left{
-                        width: 70%;
-                        height: 100%;
-                        display: flex;
-                        flex-direction: column;
-                        justify-content: space-between;
-
-                        .searchcity{
-                            width: 100%;
-
-                            input {
-                                background-color: var(--card);
-                                color: var(--text);
-                                border: 1px solid var(--primary);
-                                font-size: 1.5rem;
-                                padding: 0.7rem 1.5rem;
-                                border: none;
-                                border-radius: 5px;
-                            }
-
-                            button {
-                                color: var(--text);
-                                background-color: var(--primary);
-                                border: 1px solid var(--primary);
-                                font-size: 1.5rem;
-                                padding: 0.7rem 1.5rem;
-                                border-radius: 5px;
-                                cursor: pointer;
-                                transition: all ease 0.3s;
-                            }
-
-                            button:hover{
-                                background-color: transparent;
-                                color: var(--primary);
-                            }
-
-                            button:hover i{
-                                background-color: transparent;
-                                color: var(--primary);
-                            }
-
-                            button:active{
-                                scale: 0.95;
-                            }
-                        }
-
-                        .temperature{
-                            display: flex;
-                            align-items: center;
-                            gap: 2rem;
-
-                            .temp{
-                                font-size: 8rem;
-                                line-height: 0;
-
-                                span{
-                                    font-size: 2rem;
-                                }
-                            }
-
-                            .tempwrapper{
-                                display: flex;
-                                flex-direction: column;
-                                justify-content: end;
-                                opacity: 0.8;
-                            }
-                        }
-
-                        .tempdetails{
-                            width: 100%;
-                            display: grid;
-                            grid-gap: 1rem;
-                            grid-template-columns: repeat(3,1fr);
-                            grid-template-rows: repeat(2,1fr);
-                            grid-template-areas: "humidity heat uv"
-                                                 "pressure precipi dew";
-
-                            .detail{
-                                background-color: var(--card);
-                                padding: 1rem;
-                                border-radius: 10px;
-                                display: flex;
-                                flex-direction: column;
-                                gap: 1rem;
-
-                                h1{
-                                    text-align: center;
-                                    text-transform: lowercase;
-
-                                    span{
-                                        font-size: 1.5rem;
-                                        opacity: 0.6;
-                                    }
-                                }
-                            }
-
-                            .detail:nth-child(1){
-                                grid-area: humidity;
-                            }
-
-                            .detail:nth-child(2){
-                                grid-area: heat;
-                            }
-
-                            .detail:nth-child(3){
-                                grid-area: uv;
-                            }
-
-                            .detail:nth-child(4){
-                                grid-area: pressure;
-                            }
-
-                            .detail:nth-child(5){
-                                grid-area: precipi;
-                            }
-
-                            .detail:nth-child(6){
-                                grid-area: dew;
-                            }
-                        }
-                    }
-
-                    .right{
-                        width: 30%;
-                        height: 100%;
-                        display: flex;
-                        justify-content: start;
-
-                        .timecontainer{
-                            width: 100%;
-                            display: flex;
-                            gap: 1rem;
-                            flex-direction: column;
-                            justify-content: start;
-                            align-items: end;
-
-                            h2{
-                                opacity: 0.6;
-                            }
-                            
-                            p{
-                                font-size: 3rem;
-                                font-weight: 600;
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    .rendercards:nth-child(6) {
-        main {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 2rem;
-            gap: 10px;
-
-            nav {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    font-size: 1.2rem;
-                    background-color: darkred;
-                    border: 1px solid darkred;
-                    padding: 0.7rem 1.5rem;
-                    border-radius: 10px;
-                    cursor: pointer;
-                }
-            }
-
-            .motivationcontainer {
-                width: 100%;
-                height: 100%;
-                background-color: var(--card);
-                border-radius: 10px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                padding: 2rem;
-
-                .motivationwrapper {
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 10px;
-                    background-color: var(--bg);
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: space-between;
-                    padding: 4rem;
-
-                    .middle {
-                        h1 {
-                            span {
-                                color: var(--primary);
-                            }
-                        }
-                    }
-
-                    .bottom {
-                        display: flex;
-                        justify-content: end;
-
-                        span {
-                            color: var(--primary);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    .rendercards:nth-child(7) {
-        main {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 2rem;
-            gap: 10px;
-
-            nav {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    font-size: 1.2rem;
-                    background-color: darkred;
-                    border: 1px solid darkred;
-                    padding: 0.7rem 1.5rem;
-                    border-radius: 10px;
-                    cursor: pointer;
-                }
-            }
-
-            .pomodorocontainer {
-                width: 100%;
-                height: 100%;
-                padding: 2rem;
-                background-color: var(--card);
-                border-radius: 10px;
-                display: flex;
-                justify-content: center;
-                align-items: center;
-
-                .pomodorowrapper {
-                    width: 100%;
-                    height: 100%;
-                    background-color: var(--bg);
-                    border-radius: 10px;
-                    width: 100%;
-                    height: 100%;
-                    background-color: var(--bg);
-                    border-radius: 10px;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    flex-direction: column;
-                    gap: 2rem;
-
-                    .alltimebtn {
-                        display: flex;
-                        gap: 1rem;
-
-                        .timebtn {
-                            background-color: transparent;
-                            color: var(--muted);
-                            font-size: 1.2rem;
-                            border: none;
-                            cursor: pointer;
-                        }
-
-                        .timebtn:hover {
-                            color: var(--text);
-                        }
-
-                        .active {
-                            color: var(--text);
-                            border-bottom: 2px solid var(--primary);
-                        }
-                    }
-
-                    .allrendertimer {
-                        width: 100%;
-                        height: 40%;
-                        overflow: auto;
-
-                        .rendertimer {
-                            width: 100%;
-                            height: 100%;
-                            display: none;
-
-                            section {
-                                width: 100%;
-                                height: 100%;
-                                display: flex;
-                                justify-content: center;
-                                align-items: center;
-                                flex-direction: column;
-                                gap: 2rem;
-
-                                .time {
-                                    font-size: 8rem;
-                                    font-weight: 600;
-                                }
-
-                                .alltimerfunc {
-                                    display: flex;
-                                    gap: 2rem;
-
-                                    .timefuncbtn {
-                                        background-color: transparent;
-                                        border: 1px solid var(--primary);
-                                        padding: 0.7rem 1.5rem;
-                                        font-size: 1.5rem;
-                                        border-radius: 10px;
-                                        cursor: pointer;
-                                    }
-
-                                    .timefuncbtn:active {
-                                        scale: 0.95;
-                                    }
-                                }
-                            }
-                        }
-
-                        .rendertimer:nth-child(1){
-                            display: block;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    .rendercards:nth-child(8) {
-        main {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-            padding: 2rem;
-
-            nav {
-                width: 100%;
-                display: flex;
-                justify-content: space-between;
-
-                button {
-                    font-size: 1.2rem;
-                    background-color: darkred;
-                    border: 1px solid darkred;
-                    padding: 0.7rem 1.5rem;
-                    border-radius: 10px;
-                    cursor: pointer;
-                }
-            }
-
-            .goalscontainer {
-                width: 100%;
-                height: 100%;
-                background-color: var(--card);
-                border-radius: 10px;
-                display: flex;
-                justify-content: center;
-                flex-wrap: wrap;
                 gap: 1rem;
-                padding: 2rem 1rem;
-                overflow: auto;
 
-                .goal {
-                    width: 45%;
-                    height: 15%;
-                    flex-shrink: 0;
-                    display: flex;
-                    justify-content: center;
-                    flex-direction: column;
-                    padding: 1rem;
-                    border-radius: 10px;
-                    gap: 0.5rem;
-                    background-color: var(--bg);
-
-                    input {
-                        background-color: var(--bg);
-                        color: var(--text);
-                        border-radius: 5px;
-                        border: none;
-                        font-size: 1.2rem;
-                        padding: 0.7rem 1.5rem;
-                    }
+                button {
+                  font-size: 1rem;
+                  color: var(--text);
+                  background-color: transparent;
+                  border: 0.5px solid var(--primary);
+                  padding: 0.5rem 1rem;
+                  border-radius: 5px;
+                  cursor: pointer;
                 }
+              }
             }
 
-            .goalscontainer::-webkit-scrollbar {
-                background-color: var(--muted);
+            .bottom {
+              text-align: start;
             }
 
-            .goalscontainer::-webkit-scrollbar-thumb {
-                background-color: var(--primary);
-                border-radius: 10px;
+            .effect {
+              width: 100%;
+              height: 1px;
+              background-color: var(--primary);
+              opacity: 0.6;
             }
+          }
         }
+
+        .alltodo::-webkit-scrollbar {
+          background-color: var(--muted);
+        }
+
+        .alltodo::-webkit-scrollbar-thumb {
+          background-color: var(--primary);
+        }
+      }
     }
+  }
+
+  .rendercards:nth-child(5) {
+    main {
+      width: 100%;
+      height: 100%;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      justify-content: space-between;
+
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        button {
+          font-size: 1.2rem;
+          background-color: darkred;
+          border: 1px solid darkred;
+          padding: 0.7rem 1.5rem;
+          border-radius: 10px;
+          cursor: pointer;
+        }
+      }
+
+      .weathercontainer {
+        width: 100%;
+        height: 100%;
+        background-color: var(--card);
+        border-radius: 10px;
+        padding: 2rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .weatherwrapper {
+          width: 100%;
+          height: 100%;
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 1rem;
+          border-radius: 10px;
+          background-color: var(--bg);
+
+          .left {
+            width: 70%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            .searchcity {
+              width: 100%;
+
+              input {
+                background-color: var(--card);
+                color: var(--text);
+                border: 1px solid var(--primary);
+                font-size: 1.5rem;
+                padding: 0.7rem 1.5rem;
+                border: none;
+                border-radius: 5px;
+              }
+
+              button {
+                color: var(--text);
+                background-color: var(--primary);
+                border: 1px solid var(--primary);
+                font-size: 1.5rem;
+                padding: 0.7rem 1.5rem;
+                border-radius: 5px;
+                cursor: pointer;
+                transition: all ease 0.3s;
+              }
+
+              button:hover {
+                background-color: transparent;
+                color: var(--primary);
+              }
+
+              button:hover i {
+                background-color: transparent;
+                color: var(--primary);
+              }
+
+              button:active {
+                scale: 0.95;
+              }
+            }
+
+            .temperature {
+              display: flex;
+              align-items: center;
+              gap: 2rem;
+
+              .temp {
+                font-size: 8rem;
+                line-height: 0;
+
+                span {
+                  font-size: 2rem;
+                }
+              }
+
+              .tempwrapper {
+                display: flex;
+                flex-direction: column;
+                justify-content: end;
+                opacity: 0.8;
+              }
+            }
+
+            .tempdetails {
+              width: 100%;
+              display: grid;
+              grid-gap: 1rem;
+              grid-template-columns: repeat(3, 1fr);
+              grid-template-rows: repeat(2, 1fr);
+              grid-template-areas:
+                "humidity heat uv"
+                "pressure precipi dew";
+
+              .detail {
+                background-color: var(--card);
+                padding: 1rem;
+                border-radius: 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+
+                h1 {
+                  text-align: center;
+                  text-transform: lowercase;
+
+                  span {
+                    font-size: 1.5rem;
+                    opacity: 0.6;
+                  }
+                }
+              }
+
+              .detail:nth-child(1) {
+                grid-area: humidity;
+              }
+
+              .detail:nth-child(2) {
+                grid-area: heat;
+              }
+
+              .detail:nth-child(3) {
+                grid-area: uv;
+              }
+
+              .detail:nth-child(4) {
+                grid-area: pressure;
+              }
+
+              .detail:nth-child(5) {
+                grid-area: precipi;
+              }
+
+              .detail:nth-child(6) {
+                grid-area: dew;
+              }
+            }
+          }
+
+          .right {
+            width: 30%;
+            height: 100%;
+            display: flex;
+            justify-content: start;
+
+            .timecontainer {
+              width: 100%;
+              display: flex;
+              gap: 1rem;
+              flex-direction: column;
+              justify-content: start;
+              align-items: end;
+
+              h2 {
+                opacity: 0.6;
+              }
+
+              p {
+                font-size: 3rem;
+                font-weight: 600;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .rendercards:nth-child(6) {
+    main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      gap: 10px;
+
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        button {
+          font-size: 1.2rem;
+          background-color: darkred;
+          border: 1px solid darkred;
+          padding: 0.7rem 1.5rem;
+          border-radius: 10px;
+          cursor: pointer;
+        }
+      }
+
+      .motivationcontainer {
+        width: 100%;
+        height: 100%;
+        background-color: var(--card);
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+
+        .motivationwrapper {
+          width: 100%;
+          height: 100%;
+          border-radius: 10px;
+          background-color: var(--bg);
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          padding: 4rem;
+
+          .middle {
+            h1 {
+              span {
+                color: var(--primary);
+              }
+            }
+          }
+
+          .bottom {
+            display: flex;
+            justify-content: end;
+
+            span {
+              color: var(--primary);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .rendercards:nth-child(7) {
+    main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      gap: 10px;
+
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        button {
+          font-size: 1.2rem;
+          background-color: darkred;
+          border: 1px solid darkred;
+          padding: 0.7rem 1.5rem;
+          border-radius: 10px;
+          cursor: pointer;
+        }
+      }
+
+      .pomodorocontainer {
+        width: 100%;
+        height: 100%;
+        padding: 2rem;
+        background-color: var(--card);
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        .pomodorowrapper {
+          width: 100%;
+          height: 100%;
+          background-color: var(--bg);
+          border-radius: 10px;
+          width: 100%;
+          height: 100%;
+          background-color: var(--bg);
+          border-radius: 10px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          flex-direction: column;
+          gap: 2rem;
+
+          .alltimebtn {
+            display: flex;
+            gap: 1rem;
+
+            .timebtn {
+              background-color: transparent;
+              color: var(--muted);
+              font-size: 1.2rem;
+              border: none;
+              cursor: pointer;
+            }
+
+            .timebtn:hover {
+              color: var(--text);
+            }
+
+            .active {
+              color: var(--text);
+              border-bottom: 2px solid var(--primary);
+            }
+          }
+
+          .allrendertimer {
+            width: 100%;
+            height: 40%;
+            overflow: auto;
+
+            .rendertimer {
+              width: 100%;
+              height: 100%;
+              display: none;
+
+              section {
+                width: 100%;
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 2rem;
+
+                .time {
+                  font-size: 8rem;
+                  font-weight: 600;
+                }
+
+                .alltimerfunc {
+                  display: flex;
+                  gap: 2rem;
+
+                  .timefuncbtn {
+                    background-color: transparent;
+                    border: 1px solid var(--primary);
+                    padding: 0.7rem 1.5rem;
+                    font-size: 1.5rem;
+                    border-radius: 10px;
+                    cursor: pointer;
+                  }
+
+                  .timefuncbtn:active {
+                    scale: 0.95;
+                  }
+                }
+              }
+            }
+
+            .rendertimer:nth-child(1) {
+              display: block;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .rendercards:nth-child(8) {
+    main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2rem;
+
+      nav {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+
+        button {
+          font-size: 1.2rem;
+          background-color: darkred;
+          border: 1px solid darkred;
+          padding: 0.7rem 1.5rem;
+          border-radius: 10px;
+          cursor: pointer;
+        }
+      }
+
+      .goalscontainer {
+        width: 100%;
+        height: 100%;
+        background-color: var(--card);
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        padding: 2rem 1rem;
+        overflow: auto;
+
+        .goal {
+          width: 45%;
+          height: 15%;
+          flex-shrink: 0;
+          display: flex;
+          justify-content: center;
+          flex-direction: column;
+          padding: 1rem;
+          border-radius: 10px;
+          gap: 0.5rem;
+          background-color: var(--bg);
+
+          input {
+            background-color: var(--bg);
+            color: var(--text);
+            border-radius: 5px;
+            border: none;
+            font-size: 1.2rem;
+            padding: 0.7rem 1.5rem;
+          }
+        }
+      }
+
+      .goalscontainer::-webkit-scrollbar {
+        background-color: var(--muted);
+      }
+
+      .goalscontainer::-webkit-scrollbar-thumb {
+        background-color: var(--primary);
+        border-radius: 10px;
+      }
+    }
+  }
 }
 
 @media (min-width: 900px) {
-    main {
-        height: 100%;
-        padding: 0rem;
+  main {
+    height: 100%;
+    padding: 0rem;
 
-        .grid {
-            height: 90%;
-            grid-template-columns: repeat(4, 1fr);
-            grid-template-rows: repeat(3, 1fr);
-            grid-template-areas:
-                "info info mode pianobreak"
-                "todo weather motivation pianobreak"
-                "todo pomodoro pomodoro dailygoals";
+    .grid {
+      height: 90%;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      grid-template-areas:
+        "info info mode pianobreak"
+        "todo weather motivation pianobreak"
+        "todo pomodoro pomodoro dailygoals";
 
-            .allcards:nth-child(1) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(1) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(2) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(2) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(3) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(3) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(4) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(4) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(5) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(5) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(6) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(6) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(7) {
-                gap: 0;
-                justify-content: space-between;
-            }
+      .allcards:nth-child(7) {
+        gap: 0;
+        justify-content: space-between;
+      }
 
-            .allcards:nth-child(8) {
-                gap: 0;
-                justify-content: space-between;
-            }
-        }
+      .allcards:nth-child(8) {
+        gap: 0;
+        justify-content: space-between;
+      }
     }
+  }
 }
 
 .allcards:active {
-    scale: 0.9;
+  scale: 0.9;
 }
 
 .allcards:hover .effect {
-    right: 0%;
+  right: 0%;
 }
 
 .addtodobtn:active {
-    scale: 0.95;
+  scale: 0.95;
 }
 
 .rendercards:nth-child(4) .todocontainer .addtodo .addtodobtn:hover {
-    background-color: transparent;
-    color: var(--primary);
+  background-color: transparent;
+  color: var(--primary);
 }
 
 .rendercards:nth-child(4) nav .close:active {
-    scale: 0.95;
+  scale: 0.95;
 }
 
 .rendercards:nth-child(4) .alltodo button:active {
-    scale: 0.95;
+  scale: 0.95;
 }

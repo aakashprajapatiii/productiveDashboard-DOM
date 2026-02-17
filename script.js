@@ -54,29 +54,69 @@ function openfeature(){
 openfeature();
 
 
-//user fetching
-let userinput;
+//user change
+let changeuserbtn = document.querySelector(".changeuserbtn");
+let rendername = document.querySelector(".name");
 let username;
-username = JSON.parse(localStorage.getItem("user")) || "";
+let user;
 
+function refetchuser(){
 
-if(username){
-    console.log(username);
+    user = JSON.parse(localStorage.getItem("user")) || "";
+    rendername.innerHTML = user;
+
+}
+
+refetchuser();
+
+//One Time User prompt for name 
+if(user){
+    console.log(`Hello ${user}`)
 }
 else{
 
-    userinput = prompt("Enter Your name : ");
+    username = prompt("Enter Your Name : ");
 
-    if(userinput == "" || userinput == null){
+    if(username == "" || username == null){
         username = "Guest";
-        localStorage.setItem(`user`, JSON.stringify(username));        
+        localStorage.setItem("user", JSON.stringify(username));
+        rendername.innerHTML = username;
     }
     else{
-        username = userinput.trim();
-        localStorage.setItem(`user`, JSON.stringify(username));
+        username = username.trim();
+        localStorage.setItem("user", JSON.stringify(username));
+        rendername.innerHTML = username;
     }
-    
+
+    refetchuser();
+
 }
+
+
+//changing user from button
+changeuserbtn.addEventListener("click", function(){
+
+    username = prompt("Enter Your Name : ");
+    
+    if(username == "" || username == null){
+        username = "Guest";
+        localStorage.setItem("user", JSON.stringify(username));
+        rendername.innerHTML = username;
+    }
+    else{
+        username = username.trim();
+        localStorage.setItem("user", JSON.stringify(username));
+        rendername.innerHTML = username;
+    }
+
+    refetchuser();
+    refetchtododata();
+    fetchTodo();
+    refetchtgoalsdata();
+    fetchDailyGoals();
+    inputgoals();
+
+})
 
 
 
@@ -86,23 +126,25 @@ let form = document.querySelector(".addtodo form");
 let taskinput = document.querySelector(".addtodo form input");
 let descinput = document.querySelector(".addtodo form textarea");
 
-currentTodo = [];
 
 function refetchtododata(){
 
-    if(localStorage.getItem(`${username}currentTodo`)){
-        currentTodo = JSON.parse(localStorage.getItem(`${username}currentTodo`));
+    currentTodo = [];
+    
+    if(localStorage.getItem(`${user}currentTodo`)){
+        currentTodo = JSON.parse(localStorage.getItem(`${user}currentTodo`));
     }
 
 }
 
 refetchtododata();
 
+
 form.addEventListener("submit", function(dets){
     
     dets.preventDefault()
     currentTodo.push({title:taskinput.value,description:descinput.value,imp:false});
-    localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
+    localStorage.setItem(`${user}currentTodo`, JSON.stringify(currentTodo));
     taskinput.value = "";
     descinput.value = "";
     fetchTodo();
@@ -155,18 +197,18 @@ alltodo.addEventListener("click", function(dets){
     if(dets.target.classList.contains("important")){
         if(currentTodo[dets.target.id].imp == false){
             currentTodo[dets.target.id].imp = true;
-            localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
+            localStorage.setItem(`${user}currentTodo`, JSON.stringify(currentTodo));
         }
         else{
             currentTodo[dets.target.id].imp = false;
-            localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
+            localStorage.setItem(`${user}currentTodo`, JSON.stringify(currentTodo));
         }
         fetchTodo();
     }
 
     if(dets.target.classList.contains("delete")){
         currentTodo.splice(dets.target.id,1)
-        localStorage.setItem(`${username}currentTodo`, JSON.stringify(currentTodo));
+        localStorage.setItem(`${user}currentTodo`, JSON.stringify(currentTodo));
         fetchTodo();
     }
 
@@ -176,15 +218,17 @@ alltodo.addEventListener("click", function(dets){
 
 //dailygoals
 let goalscontainer = document.querySelector(".goalscontainer");
+
 let goalsdata;
 
-function refetchgoalsdata(){
+function refetchtgoalsdata(){
 
-    goalsdata = JSON.parse(localStorage.getItem(`${username}goalsdata`)) || {};
+    goalsdata = JSON.parse(localStorage.getItem(`${user}goalsdata`)) || {};
 
 }
 
-refetchgoalsdata();
+refetchtgoalsdata();
+
 
 let hours = Array.from({length:18},function(elem,idx){
 
@@ -216,18 +260,24 @@ fetchDailyGoals();
 
 
 
-let goalsinputs = document.querySelectorAll(".goalscontainer input");
+function inputgoals(){
 
-goalsinputs.forEach(function(goalinput){
+    let goalsinputs = document.querySelectorAll(".goalscontainer input");
 
-    goalinput.addEventListener("input", function(dets){
+    goalsinputs.forEach(function(goalinput){
 
-        goalsdata[goalinput.id] = goalinput.value;
-        localStorage.setItem(`${username}goalsdata`, JSON.stringify(goalsdata));
+        goalinput.addEventListener("input", function(dets){
+
+            goalsdata[goalinput.id] = goalinput.value;
+            localStorage.setItem(`${user}goalsdata`, JSON.stringify(goalsdata));
+
+        })
 
     })
 
-})
+}
+
+inputgoals();
 
 
 //motivational
