@@ -71,7 +71,7 @@ refetchuser();
 
 //One Time User prompt for name 
 if(user){
-    console.log(`Hello ${user}`)
+    console.log(`Hello ${user}`);
 }
 else{
 
