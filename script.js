@@ -286,7 +286,7 @@ let author = document.querySelector(".motivationwrapper .bottom p span")
 
 async function fetchQuote(){
 
-    let response = await fetch("http://api.quotable.io/random");
+    let response = await fetch("https://api.quotable.io/random");
     let data = await response.json();
 
     quote.innerHTML = `<span>"</span> ${data.content} <span>"</span>`;
@@ -575,7 +575,7 @@ else if(uv>10){
 //data update
 async function fetchweather(){
 
-    let response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${apikey}&q=${city}`)
+    let response = await fetch(`https://api.weatherapi.com/v1/current.json?key=${apikey}&q=${city}`)
     let data = await response.json();
     
     temp.innerHTML = `${data.current.temp_c}<span>°C</span>`;
