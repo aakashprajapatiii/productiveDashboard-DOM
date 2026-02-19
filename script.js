@@ -286,10 +286,10 @@ let author = document.querySelector(".motivationwrapper .bottom p span")
 
 async function fetchQuote(){
 
-    let response = await fetch("https://api.quotable.io/random");
+    let response = await fetch("https://dummyjson.com/quotes/random");
     let data = await response.json();
 
-    quote.innerHTML = `<span>"</span> ${data.content} <span>"</span>`;
+    quote.innerHTML = `<span>"</span> ${data.quote} <span>"</span>`;
     author.innerHTML = data.author;
 
 }
